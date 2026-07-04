@@ -260,6 +260,13 @@ export async function fetchRepoData(
   const tree = await githubFetch<TreeResponse>(
     `/repos/${owner}/${repo}/git/trees/${ref}?recursive=1`,
   );
+  if (tree.truncated) {
+    throw new GitHubError(
+      "Repository tree exceeds 100,000 entries and was truncated. The scan would be incomplete — try scanning a subdirectory.",
+      413,
+      "unknown",
+    );
+  }
   onProgress?.(1);
 
   const blobEntries = tree.tree.filter((entry) => entry.type === "blob");

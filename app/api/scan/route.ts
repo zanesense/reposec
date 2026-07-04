@@ -97,7 +97,7 @@ export async function POST(req: Request) {
           send({ type: "error", message, code: "unknown" });
         }
       } finally {
-        controller.close();
+        try { controller.close(); } catch { /* stream already cancelled — ignore */ }
       }
     },
   });

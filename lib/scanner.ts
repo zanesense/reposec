@@ -1821,8 +1821,7 @@ function checkSecrets(ctx: ScanContext): void {
       pattern.regex.lastIndex = 0;
       let match: RegExpExecArray | null;
       while ((match = pattern.regex.exec(file.content)) !== null) {
-        pushFinding(file, pattern, match, offsets, lines, ext);
-        if (ctx.findings.length > MAX_FINDINGS) {
+        if (ctx.findings.length >= MAX_FINDINGS) {
           addCheck(
             ctx,
             "secret-scan",
@@ -1833,6 +1832,7 @@ function checkSecrets(ctx: ScanContext): void {
           );
           return;
         }
+        pushFinding(file, pattern, match, offsets, lines, ext);
       }
     }
   };
